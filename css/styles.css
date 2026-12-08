@@ -1,0 +1,21 @@
+/* configuracion general */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: aquamarine;
+    color: #1e293b;
+}
+
+/* Encabezado */
+header {
+    background-color: #2563eb;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
