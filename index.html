@@ -5,9 +5,75 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/styles.css">
       <script type="module" src="./Js/main.js"></script>
-    <title>Document</title>
+    <title>App clima con sus graficas de barras</title>
 </head>
 <body>
-    
+    <header>
+        <h1>☀ Dashboard de Clima</h1>
+        <p>Consulta el clima de diferencia ciudades</p>
+    </header>
+
+    <main class="container">
+
+            <!--Buscador de ciudades -->
+            <section class="Buscador">
+
+                <h2>Buscador ciudad</h2>
+
+                <form id="search-form">
+
+                    <input
+                     type="text"
+                     id="city-input"
+                     placeholder="Escribe una ciudad..."
+                    >
+
+                    <button type="submit id=">
+                        buscar
+                    </button>
+                </form>
+                <p id="search-message"></p>
+                <div id="city-results"></div>
+
+            </section>
+
+            <!-- Informacion del clima -->
+            <section id="weather-card">
+
+                <h2>Bienvenido</h2>
+
+                <p>Busca una ciudad para consultar el clima.</p>
+
+            </section>
+
+            <!-- Historial -->
+            <section class="historial">
+
+                <h2>Historial de busquedas</h2>
+
+                <ul id="history-list">
+                    <li>No hay busquedas todavia.</li>
+
+                </ul>
+            </section>
+
+            <!-- Unidad de temperatura -->
+            <section class="unidades">
+                <h2>Unidad de temperatura</h2>
+
+                <button class="unit-button" data-unit="celsius">
+                    °C
+                </button>
+
+                <button class="unit-button" data-unit="fahremheit">
+                    °F
+                </button>
+            </section>
+        </main>
+
+        <footer>
+            <p>Proyecto SENA - Dashboard de Clima</p>
+            <p>Datos proporcionados por Open-Meteo</p>
+        </footer>
 </body>
 </html>
