@@ -19,3 +19,188 @@ header {
     text-align: center;
     padding: 25px;
 }
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+/* Contenedor principal */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+/* Secciones */
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+/* Buscador */
+.buscador form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Información del clima */
+#weather-card {
+    text-align: center;
+}
+
+/* Historial */
+#history-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+#history-list li {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Gráfico */
+#hourly-chart {
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    gap: 10px;
+    min-height: 180px;
+    padding: 20px 0;
+}
+
+/* Ocultar elementos */
+.hidden {
+    display: none;
+}
+
+/* Pie de página */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+
+/* Mensajes */
+.mensaje {
+    margin: 10px 0;
+    color: #245b8f;
+}
+
+.error {
+    color: #c62828;
+}
+
+/* Resultados de búsqueda */
+.city-option {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    cursor: pointer;
+}
+
+/* Información del clima */
+.weather-icon {
+    font-size: 45px;
+}
+
+.temperature {
+    font-size: 35px;
+    font-weight: bold;
+}
+
+/* Gráfico de barras */
+#hourly-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 12px;
+    min-height: 190px;
+    padding: 15px 5px;
+    overflow-x: auto;
+}
+
+.bar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 45px;
+    gap: 6px;
+}
+
+.bar {
+    height: 140px;
+    width: 25px;
+    display: flex;
+    align-items: flex-end;
+    background: #e1edfa;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    width: 100%;
+    background: #2684d9;
+    border-radius: 6px;
+}
+
+.bar-value,
+.bar-time {
+    font-size: 12px;
+}
+
+/* Historial */
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 8px 0;
+}
+
+/* Diseño para celulares */
+@media (max-width: 600px) {
+
+    .container {
+        width: 95%;
+    }
+
+    .buscador form {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+}
