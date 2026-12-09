@@ -68,3 +68,43 @@ export function guardarEnHistorial(ciudad) {
 
 }
 
+// Eliminar ciudad del historial
+export function eliminarDelHistorial(indice) {
+
+    const historial = obtenerHistorial();
+
+    historial.splice(indice, 1);
+
+    localStorage.setItem(
+        STORAGE_KEYS.history,
+        JSON.stringify(historial)
+    );
+
+    return historial;
+
+}
+
+
+// Obtener unidad de temperatura
+export function obtenerUnidad() {
+
+    const unidad = localStorage.getItem(
+        STORAGE_KEYS.unit
+    );
+
+    return unidad === "fahrenheit"
+        ? "fahrenheit"
+        : "celsius";
+
+}
+
+
+// Guardar unidad de temperatura
+export function guardarUnidad(unidad) {
+
+    localStorage.setItem(
+        STORAGE_KEYS.unit,
+        unidad
+    );
+
+}
