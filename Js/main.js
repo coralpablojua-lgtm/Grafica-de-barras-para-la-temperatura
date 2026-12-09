@@ -1,0 +1,69 @@
+import {
+    buscarCiudades,
+    obtenerClima
+} from "./api/clima.js";
+
+import {
+    obtenerHistorial,
+    guardarEnHistorial,
+    eliminarDelHistorial,
+    obtenerUnidad,
+    guardarUnidad
+} from "./services/storage.js";
+
+import { validarBusqueda } from "./utils/validaciones.js";
+
+import {
+    mostrarMensaje,
+    limpiarResultados,
+    mostrarResultados,
+    mostrarClima,
+    mostrarGrafico,
+    mostrarHistorial
+} from "./ui/clima.js";
+
+const formulario = document.getElementById("search-form");
+const entradaCiudad = document.getElementById("city-input");
+const botonBuscar = document.getElementById("search-button");
+const mensajeBusqueda = document.getElementById("search-message");
+
+const botonesUnidad = document.querySelectorAll(".unit-button");
+
+let ciudadActual = null;
+let unidadActual = obtenerUnidad();
+
+async function consultarCiudad(ciudad) {
+    botonBuscar.disabled = true;
+
+    mostrarMensaje(mensajeBusqueda, "Consultando el clima...");
+
+    try {
+        const clima = await obtenerClima(ciudad, unidadActual);
+
+        ciudadActual = ciudad;
+
+        mostrarClima(ciudad, clima, unidadActual);
+
+        const indiceActual = clima.hourly.time.findIndex(
+    hora => hora >= clima.current.time.slice(0, 13)
+);
+
+const horas = clima.hourly.time
+    .slice(indiceActual, indiceActual + 8)
+    .map((hora, indice) => ({
+        time: hora,
+        temperature:
+            clima.hourly.temperature_2m[indiceActual + indice]
+    }));
+
+mostrarGrafico(horas, unidadActual);
+
+        mostrarGrafico(horas.slice(0, 8), unidadActual);
+
+        const historial = guardarEnHistorial(ciudad);
+
+        mostrarHistorial(
+            historial,
+            consultarCiudad,
+            eliminarCiudad
+        );
