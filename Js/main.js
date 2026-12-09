@@ -67,3 +67,57 @@ mostrarGrafico(horas, unidadActual);
             consultarCiudad,
             eliminarCiudad
         );
+
+        mostrarMensaje(mensajeBusqueda, "Clima actualizado correctamente.");
+    } catch (error) {
+        console.error(error);
+        mostrarMensaje(
+            mensajeBusqueda,
+            "No fue posible consultar el clima.",
+            true
+        );
+    } finally {
+        botonBuscar.disabled = false;
+    }
+}
+
+function eliminarCiudad(indice) {
+    const historial = eliminarDelHistorial(indice);
+
+    mostrarHistorial(
+        historial,
+        consultarCiudad,
+        eliminarCiudad
+    );
+}
+
+formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+
+    const validacion = validarBusqueda(entradaCiudad.value);
+
+    if (!validacion.valido) {
+        mostrarMensaje(
+            mensajeBusqueda,
+            validacion.mensaje,
+            true
+        );
+        return;
+    }
+
+    botonBuscar.disabled = true;
+    limpiarResultados();
+
+    try {
+        mostrarMensaje(mensajeBusqueda, "Buscando ciudad...");
+
+        const ciudades = await buscarCiudades(validacion.valor);
+
+        if (ciudades.length === 0) {
+            mostrarMensaje(
+                mensajeBusqueda,
+                "No encontramos esa ciudad.",
+                true
+            );
+            return;
+        }
