@@ -12,3 +12,11 @@ export function validarBusqueda(nombre) {
         };
 
     }
+
+    // Si cumple las condiciones
+    return {
+        valido: true,
+        valor: ciudad
+    };
+
+}
