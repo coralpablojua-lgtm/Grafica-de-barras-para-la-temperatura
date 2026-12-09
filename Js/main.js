@@ -121,3 +121,60 @@ formulario.addEventListener("submit", async (evento) => {
             );
             return;
         }
+        
+        if (ciudades.length === 1) {
+            await consultarCiudad(ciudades[0]);
+            return;
+        }
+
+        mostrarResultados(ciudades, consultarCiudad);
+
+        mostrarMensaje(
+            mensajeBusqueda,
+            "Selecciona la ciudad correcta."
+        );
+
+    } catch (error) {
+        console.error(error);
+
+        mostrarMensaje(
+            mensajeBusqueda,
+            "Error al buscar la ciudad.",
+            true
+        );
+    } finally {
+        botonBuscar.disabled = false;
+    }
+});
+
+botonesUnidad.forEach(boton => {
+    boton.addEventListener("click", async () => {
+        unidadActual = boton.dataset.unit;
+
+        guardarUnidad(unidadActual);
+
+        botonesUnidad.forEach(elemento => {
+            elemento.classList.toggle(
+                "active",
+                elemento === boton
+            );
+        });
+
+        if (ciudadActual) {
+            await consultarCiudad(ciudadActual);
+        }
+    });
+});
+
+mostrarHistorial(
+    obtenerHistorial(),
+    consultarCiudad,
+    eliminarCiudad
+);
+
+botonesUnidad.forEach(boton => {
+    boton.classList.toggle(
+        "active",
+        boton.dataset.unit === unidadActual
+    );
+});
