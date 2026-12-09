@@ -92,7 +92,6 @@ export function formatearHora(fecha) {
 
 }
 
-
 // Obtener ubicación de la ciudad
 export function nombreUbicacion(ciudad) {
 
@@ -102,7 +101,6 @@ export function nombreUbicacion(ciudad) {
     ].filter(Boolean).join(", ");
 
 }
-
 
 // Obtener unidad de temperatura
 export function unidadTemperatura(unidad) {
