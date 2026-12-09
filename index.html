@@ -16,7 +16,7 @@
     <main class="container">
 
             <!--Buscador de ciudades -->
-            <section class="Buscador">
+            <section class="buscador">
 
                 <h2>Buscador ciudad</h2>
 
@@ -28,7 +28,7 @@
                      placeholder="Escribe una ciudad..."
                     >
 
-                    <button type="submit id=">
+                    <button type="submit" id="search-button">
                         buscar
                     </button>
                 </form>
@@ -45,6 +45,15 @@
                 <p>Busca una ciudad para consultar el clima.</p>
 
             </section>
+
+            <!-- Gráfico de las próximas 8 horas -->
+        <section id="hourly-card" class="hidden">
+
+            <h2>Temperatura de las próximas 8 horas</h2>
+
+            <div id="hourly-chart"></div>
+
+        </section>
 
             <!-- Historial -->
             <section class="historial">

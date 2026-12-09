@@ -58,8 +58,6 @@ const horas = clima.hourly.time
 
 mostrarGrafico(horas, unidadActual);
 
-        mostrarGrafico(horas.slice(0, 8), unidadActual);
-
         const historial = guardarEnHistorial(ciudad);
 
         mostrarHistorial(
@@ -121,7 +119,7 @@ formulario.addEventListener("submit", async (evento) => {
             );
             return;
         }
-        
+
         if (ciudades.length === 1) {
             await consultarCiudad(ciudades[0]);
             return;
