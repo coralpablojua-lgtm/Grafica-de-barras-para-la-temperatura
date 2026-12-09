@@ -41,3 +41,72 @@ const WEATHER_CODES = {
     99: "Tormenta eléctrica con granizo fuerte"
 
 };
+
+// Obtener descripción del clima
+export function descripcionClima(codigo) {
+
+    return WEATHER_CODES[codigo] ??
+        "Estado del clima no disponible";
+
+}
+
+
+// Obtener emoji del clima
+export function simboloClima(codigo, esDia = 1) {
+
+    if ([95, 96, 99].includes(codigo)) {
+        return "⛈️";
+    }
+
+    if ([71, 73, 75, 77, 85, 86].includes(codigo)) {
+        return "❄️";
+    }
+
+    if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(codigo)) {
+        return "🌧️";
+    }
+
+    if ([45, 48].includes(codigo)) {
+        return "🌫️";
+    }
+
+    if ([2, 3].includes(codigo)) {
+        return "☁️";
+    }
+
+    return esDia ? "☀️" : "🌙";
+
+}
+
+
+// Obtener hora de medición
+export function formatearHora(fecha) {
+
+    if (!fecha) {
+        return "--:--";
+    }
+
+    const hora = fecha.split("T")[1] ?? fecha;
+
+    return hora.slice(0, 5);
+
+}
+
+
+// Obtener ubicación de la ciudad
+export function nombreUbicacion(ciudad) {
+
+    return [
+        ciudad.admin1,
+        ciudad.country
+    ].filter(Boolean).join(", ");
+
+}
+
+
+// Obtener unidad de temperatura
+export function unidadTemperatura(unidad) {
+
+    return unidad === "fahrenheit" ? "°F" : "°C";
+
+}
